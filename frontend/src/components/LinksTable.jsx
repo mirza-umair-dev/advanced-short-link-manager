@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import DeleteModel from "./DeleteModel";
 import { BASE_URI } from "../utils/apiPaths";
 
-function LinksTable({ links }) {
+const LinksTable = ({ links }) =>  {
   const [selectedLink, setselectedLink] = useState(null);
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);

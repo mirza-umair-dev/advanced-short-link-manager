@@ -10,6 +10,7 @@ import linkroutes from "./src/routes/linkroutes.js";
 import {limiter} from "./src/middlewares/limiter.js";
 
 const app = express();
+app.set("trust proxy", 1);
 app.use(cookiparser());
 app.use(express.json());
 app.use(helmet());

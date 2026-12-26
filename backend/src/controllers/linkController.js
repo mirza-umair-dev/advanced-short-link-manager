@@ -96,19 +96,7 @@ const getLinkandAnlytics = async (req, res) => {
       });
     }
 
-    const getClientIp = (req) => {
-  const forwarded = req.headers["x-forwarded-for"];
-
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
-  }
-
-  return req.socket.remoteAddress || req.ip;
-};
-
-
-
-    const ipAddress = getClientIp(req);
+    const ipAddress = (req.ip || "").replace(/^::ffff:/, "");
     
     const parser = new UAParser(req.headers["user-agent"]);
     const result = parser.getResult();

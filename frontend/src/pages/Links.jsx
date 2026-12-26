@@ -1,38 +1,42 @@
-import { useContext, useState } from 'react'
-import Searchbar from '../components/Searchbar'
-import UserLayout from '../layouts/UserLayout'
-import UsersTable from '../components/LinksTable';
-import { AppContext } from '../context/ContextProvider';
+import { useEffect, useState } from "react";
+import Searchbar from "../components/Searchbar";
+import UserLayout from "../layouts/UserLayout";
+import { instance } from "../utils/axiosInstance";
+import { API_PATHS } from "../utils/apiPaths";
+import LinksTable from "../components/LinksTable";
 
 const Links = () => {
-    const [searchQuery, setsearchQuery] = useState('');
+  const [links, setlinks] = useState([]);
+  const [searchQuery, setsearchQuery] = useState("");
 
-const {links} = useContext(AppContext);
-
-
+  useEffect(() => {
+    const getLinks = async () => {
+      const res = await instance.get(API_PATHS.LINK.GET_LINKS);
+      setlinks(res.data.links);
+    };
+    getLinks();
+  }, []);
   const filteredLinks = links?.filter(
     (item) =>
       item.originalLink.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.shortId.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
+  return (
+    <UserLayout title={"Links Page"}>
+      <div className="mt-8">
+        <div>
+          <Searchbar
+            searchQuery={searchQuery}
+            setsearchQuery={setsearchQuery}
+          />
+        </div>
+        <div className="mt-4">
+          <LinksTable links={filteredLinks} />
+        </div>
+      </div>
+    </UserLayout>
+  );
+};
 
-    return (
-        <UserLayout 
-        title={'Links Page'}
-        >
-            <div className='mt-8'>
-                <div>
-                    <Searchbar searchQuery={searchQuery} setsearchQuery={setsearchQuery} />
-                </div>
-                <div className='mt-4'>
-                    <UsersTable links={filteredLinks}/>
-                </div>
-            </div>
-
-
-        </UserLayout>
-    )
-}
-
-export default Links
+export default Links;
