@@ -69,18 +69,19 @@ const deleteLink = async (req, res) => {
       });
     }
 
-    await link.deleteOne();
-    return res.status(200).json({
-      success: true,
-      message: "Link deleted successfully",
-    });
-  } catch (error) {
-    return res.status(500).json({
-      success: false,
-      message: "Internal Server Error",
-      error,
-    });
-  }
+    await ClickAnalysis.deleteMany({ link: link._id });
+await link.deleteOne();
+return res.status(200).json({
+  success: true,
+  message: "Link deleted successfully",
+});
+} catch (error) {
+  console.error("Delete link error:", error);
+  return res.status(500).json({
+    success: false,
+    message: "Internal Server Error",
+  });
+}
 };
 
 const getLinkandAnlytics = async (req, res) => {

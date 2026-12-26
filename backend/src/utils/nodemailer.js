@@ -10,11 +10,6 @@ const transporter = nodemailer.createTransport({
   },
 });
 const sendEmail = async (email, subject, html) => {
-  try {
-  await transporter.verify();
-} catch (err) {
-  console.error("SMTP verify failed:", err);
-}
   await transporter.sendMail({
     from: process.env.SENDER_EMAIL,
     to: email,
